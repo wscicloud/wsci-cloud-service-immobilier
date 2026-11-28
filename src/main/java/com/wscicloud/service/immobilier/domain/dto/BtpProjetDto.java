@@ -6,11 +6,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
@@ -24,12 +20,24 @@ public class BtpProjetDto implements Serializable {
     private Long id;
 
     private Long societeId;
+    private Long societeGeneralId;
 
     @NotBlank private String codeProjet;
 
     @NotBlank private String nomProjet;
 
+    private Long clientId;
+    private String clientLogin;
+
     @NotBlank private String clientNom;
+
+    private String clientPrenoms;
+    private String clientTelephone;
+    private String clientEmail;
+
+    private Long clientTypeId;
+    private String clientTypeLibelle;
+    private String clientTypeValeur;
 
     private String localisation;
 
@@ -50,10 +58,6 @@ public class BtpProjetDto implements Serializable {
     private BigDecimal margePrevuTtc;
 
     private BigDecimal margeReelTtc;
-
-    private String devise;
-
-    private String statut;
 
     private Long deviseId;
 

@@ -95,15 +95,13 @@ class BtpControllersTest {
         BtpProjetDto cree = new BtpProjetDto();
         cree.setId(5L);
         cree.setCodeProjet("P1");
-        cree.setStatut("EN_COURS");
         when(projetService.creer(any(BtpProjetDto.class))).thenReturn(cree);
 
         mvc.perform(post("/btp/projet")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"codeProjet\":\"P1\",\"nomProjet\":\"Villa\",\"clientNom\":\"Client\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(5))
-                .andExpect(jsonPath("$.statut").value("EN_COURS"));
+                .andExpect(jsonPath("$.id").value(5));
 
         ArgumentCaptor<BtpProjetDto> captor = ArgumentCaptor.forClass(BtpProjetDto.class);
         verify(projetService).creer(captor.capture());

@@ -2,11 +2,9 @@ package com.wscicloud.service.immobilier.domain.dto;
 
 import java.io.Serializable;
 
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 @Getter
 @Setter
@@ -19,11 +17,23 @@ public class PersonneDto implements Serializable {
 
     private Long id;
 
+    private Long societeId;
+    private Long societeGeneralId;
+
     private String login;
 
-    private String nom;
+    @NotBlank private String nom;
 
     private String prenoms;
 
     private String libelle;
+
+    private String telephone;
+    private String telephoneSms;
+
+    @Email private String email;
+
+    private Long typeId;
+    private String typeLibelle;
+    private String typeValeur;
 }

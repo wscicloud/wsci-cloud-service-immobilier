@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.wscicloud.service.immobilier.domain.dto.BtpProjetDto;
+import com.wscicloud.service.immobilier.domain.dto.PersonneDto;
 import com.wscicloud.service.immobilier.domain.entities.BtpProjet;
 import com.wscicloud.service.immobilier.domain.mapper.BtpProjetMapper;
 import com.wscicloud.service.immobilier.domain.repository.BtpProjetRepository;
@@ -24,6 +25,9 @@ public class BtpProjetServiceImpl implements BtpProjetService {
     static final String DEVISE_DEFAUT = "FCFA";
 
     @Autowired
+    private SysPersonneService personneService;
+
+    @Autowired
     private BtpProjetRepository projetRepository;
 
     @Autowired
@@ -35,17 +39,9 @@ public class BtpProjetServiceImpl implements BtpProjetService {
             throw new IllegalArgumentException("Le code projet existe deja : " + dto.getCodeProjet());
         }
         BtpProjet projet = projetMapper.dtoToModele(dto);
+        this.enregistrerClient(projet);
         projet.setId(null);
         projet.setCreeLe(OffsetDateTime.now());
-        if (projet.getStatutValeur() != null) {
-            projet.setStatut(projet.getStatutValeur());
-        }
-        if (projet.getStatut() == null) {
-            projet.setStatut(STATUT_DEFAUT);
-        }
-        if (projet.getDevise() == null) {
-            projet.setDevise(DEVISE_DEFAUT);
-        }
         projet.setBudgetPrevuHt(nz(projet.getBudgetPrevuHt()));
         projet.setBudgetPrevuTtc(nz(projet.getBudgetPrevuTtc()));
         projet.setBudgetReelHt(nz(projet.getBudgetReelHt()));
@@ -62,16 +58,8 @@ public class BtpProjetServiceImpl implements BtpProjetService {
         }
         BtpProjet existant = trouver(dto.getId());
         BtpProjet projet = projetMapper.dtoToModele(dto);
+        this.enregistrerClient(projet);
         projet.setCreeLe(existant.getCreeLe());
-        if (projet.getStatutValeur() != null) {
-            projet.setStatut(projet.getStatutValeur());
-        }
-        if (projet.getStatut() == null) {
-            projet.setStatut(existant.getStatut());
-        }
-        if (projet.getDevise() == null) {
-            projet.setDevise(existant.getDevise());
-        }
         return projetMapper.modeleToDto(projetRepository.save(projet));
     }
 
@@ -96,6 +84,31 @@ public class BtpProjetServiceImpl implements BtpProjetService {
     @Override
     public void supprimer(Long id) {
         projetRepository.delete(trouver(id));
+    }
+
+    private void enregistrerClient(BtpProjet projet) {
+        PersonneDto client = new PersonneDto();
+        client.setId(projet.getClientId());
+        client.setSocieteId(projet.getSocieteId());
+        client.setLogin(projet.getClientLogin());
+        client.setNom(projet.getClientNom());
+        client.setPrenoms(projet.getClientPrenoms());
+        client.setTelephone(projet.getClientTelephone());
+        client.setTelephoneSms(projet.getClientTelephone());
+        client.setEmail(projet.getClientEmail());
+        client.setTypeId(projet.getClientTypeId());
+        client.setTypeLibelle(projet.getClientTypeLibelle());
+        client.setTypeValeur(projet.getClientTypeValeur());
+        client.setSocieteGeneralId(projet.getSocieteGeneralId());
+        
+        if (projet.getClientId() != null) {
+            PersonneDto clientSaved = personneService.modifier(client);
+            projet.setClientLogin(clientSaved.getLogin());
+        } else {
+            PersonneDto clientSaved = personneService.creer(client);
+            projet.setClientId(clientSaved.getId());
+            projet.setClientLogin(clientSaved.getLogin());
+        }
     }
 
     private BtpProjet trouver(Long id) {

@@ -13,4 +13,8 @@ public interface SysPersonneMapper {
     PersonneDto modeleToDto(final SysPersonne source);
 
     List<PersonneDto> modeleToDto(final List<SysPersonne> sources);
+
+    SysPersonne dtoToModele(final PersonneDto dto);
+
+    List<SysPersonne> dtoToModele(final List<PersonneDto> dtos);
 }

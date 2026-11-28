@@ -13,6 +13,8 @@ import com.wscicloud.service.immobilier.domain.entities.SysPersonne;
 @Repository
 public interface SysPersonneRepository extends JpaRepository<SysPersonne, Long> {
 
+    List<SysPersonne> findAllBySocieteIdOrderByNomAscPrenomsAsc(Long societeId);
+
     @Query("select p from SysPersonne p where p.societeId = :societeId"
             + " and (lower(p.nom) like lower(concat('%', :q, '%'))"
             + " or lower(p.prenoms) like lower(concat('%', :q, '%'))"

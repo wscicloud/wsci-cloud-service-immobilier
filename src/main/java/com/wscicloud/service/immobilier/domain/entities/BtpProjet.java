@@ -33,14 +33,41 @@ public class BtpProjet implements Serializable {
     @Column(name = "societe_id", nullable = false)
     private Long societeId;
 
+    @Column(name = "societe_general_id", nullable = false)
+    private Long societeGeneralId;
+
     @Column(name = "code_projet", nullable = false)
     private String codeProjet;
 
     @Column(name = "nom_projet", nullable = false)
     private String nomProjet;
 
+    @Column(name = "client_id", nullable = false)
+    private Long clientId;
+
+    @Column(name = "client_login")
+    private String clientLogin;
+
     @Column(name = "client_nom", nullable = false)
     private String clientNom;
+
+    @Column(name = "client_prenoms")
+    private String clientPrenoms;
+
+    @Column(name = "client_telephone")
+    private String clientTelephone;
+
+    @Column(name = "client_email")
+    private String clientEmail;
+
+    @Column(name = "client_type_id")
+    private Long clientTypeId;
+
+    @Column(name = "client_type_libelle")
+    private String clientTypeLibelle;
+
+    @Column(name = "client_type_valeur")
+    private String clientTypeValeur;
 
     @Column(name = "localisation")
     private String localisation;
@@ -71,12 +98,6 @@ public class BtpProjet implements Serializable {
 
     @Column(name = "marge_reel_ttc", nullable = false)
     private BigDecimal margeReelTtc;
-
-    @Column(name = "devise", nullable = false)
-    private String devise;
-
-    @Column(name = "statut", nullable = false)
-    private String statut;
 
     @Column(name = "devise_id")
     private Long deviseId;

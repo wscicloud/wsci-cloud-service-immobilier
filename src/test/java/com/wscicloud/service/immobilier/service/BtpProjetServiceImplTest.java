@@ -60,8 +60,6 @@ class BtpProjetServiceImplTest {
         verify(projetRepository).save(captor.capture());
         assertThat(captor.getValue().getId()).isNull();
         assertThat(captor.getValue().getCreeLe()).isNotNull();
-        assertThat(resultat.getStatut()).isEqualTo("EN_COURS");
-        assertThat(resultat.getDevise()).isEqualTo("FCFA");
         assertThat(resultat.getBudgetPrevuHt()).isEqualByComparingTo("0");
         assertThat(resultat.getMargeReelTtc()).isEqualByComparingTo("0");
     }
@@ -85,8 +83,6 @@ class BtpProjetServiceImplTest {
         BtpProjet existant = new BtpProjet();
         existant.setId(4L);
         existant.setCreeLe(OffsetDateTime.parse("2025-01-01T10:00:00Z"));
-        existant.setStatut("TERMINE");
-        existant.setDevise("EUR");
         when(projetRepository.findById(4L)).thenReturn(Optional.of(existant));
         when(projetRepository.save(any(BtpProjet.class))).thenAnswer(i -> i.getArgument(0));
         BtpProjetDto dto = dto("P1");
@@ -98,8 +94,6 @@ class BtpProjetServiceImplTest {
 
         assertThat(resultat.getNomProjet()).isEqualTo("Nouveau nom");
         assertThat(resultat.getBudgetPrevuHt()).isEqualByComparingTo("5000.00");
-        assertThat(resultat.getStatut()).isEqualTo("TERMINE");
-        assertThat(resultat.getDevise()).isEqualTo("EUR");
         assertThat(resultat.getCreeLe()).isEqualTo(existant.getCreeLe());
     }
 
