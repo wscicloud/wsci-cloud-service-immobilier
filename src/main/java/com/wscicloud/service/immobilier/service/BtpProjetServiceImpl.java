@@ -100,7 +100,7 @@ public class BtpProjetServiceImpl implements BtpProjetService {
         client.setTypeLibelle(projet.getClientTypeLibelle());
         client.setTypeValeur(projet.getClientTypeValeur());
         client.setSocieteGeneralId(projet.getSocieteGeneralId());
-        
+
         if (projet.getClientId() != null) {
             PersonneDto clientSaved = personneService.modifier(client);
             projet.setClientLogin(clientSaved.getLogin());
