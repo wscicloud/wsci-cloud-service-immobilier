@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -125,11 +124,12 @@ class BtpSituationServiceImplTest {
         List<BtpDevis> devis = new java.util.ArrayList<>();
         for (String m : montants) {
             BtpDevis d = new BtpDevis();
-            d.setStatut("VALIDE");
+            d.setStatutValeur("STATUT_PROJET_DEVIS_ACCEPTE");
             d.setMontantHt(new BigDecimal(m));
             devis.add(d);
         }
-        when(devisRepository.findByProjetIdAndStatutIn(PROJET, Set.of("VALIDE", "ACCEPTE", "EN_COURS")))
+        when(devisRepository.findByProjetIdAndStatutValeurIn(
+                        PROJET, com.wscicloud.service.immobilier.service.calcul.BtpStatuts.DEVIS_BUDGET))
                 .thenReturn(devis);
     }
 

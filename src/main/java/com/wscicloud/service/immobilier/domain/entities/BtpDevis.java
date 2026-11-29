@@ -49,9 +49,6 @@ public class BtpDevis implements Serializable {
     @Column(name = "montant_ttc", nullable = false)
     private BigDecimal montantTtc;
 
-    @Column(name = "statut", nullable = false)
-    private String statut;
-
     @Column(name = "statut_id")
     private Long statutId;
 

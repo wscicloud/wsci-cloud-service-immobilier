@@ -58,7 +58,7 @@ class BtpDevisServiceImplTest {
         d.setProjetId(1L);
         d.setNumeroDevis("DV-1");
         d.setTauxTva(new BigDecimal(tva));
-        d.setStatut("BROUILLON");
+        d.setStatutValeur("STATUT_PROJET_DEVIS_BROUILLON");
         d.setMontantHt(BigDecimal.ZERO);
         d.setMontantTtc(BigDecimal.ZERO);
         return d;
@@ -212,11 +212,14 @@ class BtpDevisServiceImplTest {
 
     @Test
     @DisplayName(
-            "Given un devis avec deux lignes et TVA 20% When je le cree Then statut BROUILLON, lignes liees au devis et totaux HT 300 / TTC 360")
+            "Given un devis avec deux lignes et TVA 20% When je le cree Then lignes liees au devis et totaux HT 300 / TTC 360")
     void creerAvecLignes() {
         BtpDevisDto dto = new BtpDevisDto();
         dto.setProjetId(1L);
         dto.setNumeroDevis("DV-2");
+        dto.setStatutId(4L);
+        dto.setStatutValeur("STATUT_PROJET_DEVIS_BROUILLON");
+        dto.setStatutLibelle("Brouillon");
         dto.setTauxTva(new BigDecimal("20.00"));
         dto.setMontantHt(new BigDecimal("999999")); // doit etre ignore : recalcule
         dto.setLignes(List.of(ligneDto("2", "100"), ligneDto("1", "100")));
@@ -236,7 +239,9 @@ class BtpDevisServiceImplTest {
         ArgumentCaptor<BtpLigneDevis> lignes = ArgumentCaptor.forClass(BtpLigneDevis.class);
         verify(ligneRepository, org.mockito.Mockito.times(2)).save(lignes.capture());
         assertThat(lignes.getAllValues()).extracting(BtpLigneDevis::getDevisId).containsOnly(7L);
-        assertThat(resultat.getStatut()).isEqualTo("BROUILLON");
+        assertThat(resultat.getStatutId()).isEqualTo(4L);
+        assertThat(resultat.getStatutValeur()).isEqualTo("STATUT_PROJET_DEVIS_BROUILLON");
+        assertThat(resultat.getStatutLibelle()).isEqualTo("Brouillon");
         assertThat(resultat.getMontantHt()).isEqualByComparingTo("300.00");
         assertThat(resultat.getMontantTtc()).isEqualByComparingTo("360.00");
         assertThat(resultat.getDateDevis()).isNotNull();
@@ -244,28 +249,26 @@ class BtpDevisServiceImplTest {
 
     @Test
     @DisplayName(
-            "Given un statut inconnu When je change le statut Then IllegalArgumentException et le devis n'est pas sauvegarde")
-    void changerStatutInvalide() {
-        assertThatThrownBy(() -> service.changerStatut(5L, "NIMPORTEQUOI"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("Statut de devis invalide");
-        verify(devisRepository, never()).save(any(BtpDevis.class));
-    }
-
-    @Test
-    @DisplayName("Given un devis brouillon When je le passe a VALIDE Then le statut persiste est VALIDE")
-    void changerStatutValide() {
+            "Given un devis existant When je le modifie avec un nouveau statut Then id, valeur et libelle sont persistes")
+    void modifierStatut() {
         BtpDevis devis = devisExistant(5L, "0");
         when(devisRepository.findById(5L)).thenReturn(Optional.of(devis));
         when(devisRepository.save(any(BtpDevis.class))).thenAnswer(i -> i.getArgument(0));
         when(ligneRepository.findByDevisIdOrderByOrdreAffichageAscIdAsc(5L)).thenReturn(List.of());
+        BtpDevisDto dto = new BtpDevisDto();
+        dto.setId(5L);
+        dto.setNumeroDevis("DV-1");
+        dto.setStatutId(9L);
+        dto.setStatutValeur("STATUT_PROJET_DEVIS_ACCEPTE");
+        dto.setStatutLibelle("Accepté");
 
-        BtpDevisDto resultat = service.changerStatut(5L, "VALIDE");
+        BtpDevisDto resultat = service.modifier(dto);
 
         ArgumentCaptor<BtpDevis> captor = ArgumentCaptor.forClass(BtpDevis.class);
         verify(devisRepository).save(captor.capture());
-        assertThat(captor.getValue().getStatut()).isEqualTo("VALIDE");
-        assertThat(resultat.getStatut()).isEqualTo("VALIDE");
+        assertThat(captor.getValue().getStatutId()).isEqualTo(9L);
+        assertThat(captor.getValue().getStatutValeur()).isEqualTo("STATUT_PROJET_DEVIS_ACCEPTE");
+        assertThat(resultat.getStatutLibelle()).isEqualTo("Accepté");
     }
 
     @Test

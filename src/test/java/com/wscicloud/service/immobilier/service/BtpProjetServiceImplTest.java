@@ -16,6 +16,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.wscicloud.service.immobilier.domain.dto.BtpProjetDto;
+import com.wscicloud.service.immobilier.domain.dto.PersonneDto;
 import com.wscicloud.service.immobilier.domain.entities.BtpProjet;
 import com.wscicloud.service.immobilier.domain.mapper.BtpProjetMapper;
 import com.wscicloud.service.immobilier.domain.repository.BtpProjetRepository;
@@ -32,6 +33,9 @@ class BtpProjetServiceImplTest {
 
     @Mock
     private BtpProjetRepository projetRepository;
+
+    @Mock
+    private SysPersonneService personneService;
 
     @Spy
     private BtpProjetMapper projetMapper = Mappers.getMapper(BtpProjetMapper.class);
@@ -53,6 +57,7 @@ class BtpProjetServiceImplTest {
     void creerAppliqueLesDefauts() {
         when(projetRepository.existsByCodeProjet("P1")).thenReturn(false);
         when(projetRepository.save(any(BtpProjet.class))).thenAnswer(i -> i.getArgument(0));
+        when(personneService.creer(any())).thenReturn(new PersonneDto());
 
         BtpProjetDto resultat = service.creer(dto("P1"));
 
@@ -85,6 +90,7 @@ class BtpProjetServiceImplTest {
         existant.setCreeLe(OffsetDateTime.parse("2025-01-01T10:00:00Z"));
         when(projetRepository.findById(4L)).thenReturn(Optional.of(existant));
         when(projetRepository.save(any(BtpProjet.class))).thenAnswer(i -> i.getArgument(0));
+        when(personneService.creer(any())).thenReturn(new PersonneDto());
         BtpProjetDto dto = dto("P1");
         dto.setId(4L);
         dto.setNomProjet("Nouveau nom");

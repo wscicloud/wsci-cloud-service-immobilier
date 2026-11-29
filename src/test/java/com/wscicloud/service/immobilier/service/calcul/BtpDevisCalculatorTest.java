@@ -14,7 +14,7 @@ class BtpDevisCalculatorTest {
 
     private static BtpDevis devis(String statut, String montantHt) {
         BtpDevis d = new BtpDevis();
-        d.setStatut(statut);
+        d.setStatutValeur(statut);
         d.setMontantHt(new BigDecimal(montantHt));
         return d;
     }
@@ -57,16 +57,15 @@ class BtpDevisCalculatorTest {
     }
 
     @Test
-    @DisplayName(
-            "Given des devis de statuts varies When on calcule le budget Then seuls VALIDE, ACCEPTE et EN_COURS comptent")
+    @DisplayName("Given des devis de statuts varies When on calcule le budget Then seuls ACCEPTE et FACTURE comptent")
     void budgetNeRetientQueLesDevisValides() {
         BigDecimal budget = BtpDevisCalculator.budget(List.of(
-                devis("VALIDE", "100.00"),
-                devis("ACCEPTE", "200.00"),
-                devis("EN_COURS", "300.00"),
-                devis("BROUILLON", "1000.00"),
-                devis("REFUSE", "5000.00")));
+                devis("STATUT_PROJET_DEVIS_ACCEPTE", "200.00"),
+                devis("STATUT_PROJET_DEVIS_FACTURE", "300.00"),
+                devis("STATUT_PROJET_DEVIS_BROUILLON", "1000.00"),
+                devis("STATUT_PROJET_DEVIS_REFUSE", "5000.00"),
+                devis(null, "7000.00")));
 
-        assertThat(budget).isEqualByComparingTo("600.00");
+        assertThat(budget).isEqualByComparingTo("500.00");
     }
 }

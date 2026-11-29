@@ -38,7 +38,6 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -152,19 +151,6 @@ class BtpControllersTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.montantTtc").value(118.00))
                 .andExpect(jsonPath("$.lignes.length()").value(1));
-    }
-
-    @Test
-    @DisplayName(
-            "Given un statut When PUT btp/devis/8/statut/VALIDE Then le service est appele avec (8, VALIDE) et le statut retourne")
-    void changerStatutDevis() throws Exception {
-        BtpDevisDto devis = new BtpDevisDto();
-        devis.setStatut("VALIDE");
-        when(devisService.changerStatut(8L, "VALIDE")).thenReturn(devis);
-
-        mvc.perform(put("/btp/devis/8/statut/VALIDE"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.statut").value("VALIDE"));
     }
 
     @Test

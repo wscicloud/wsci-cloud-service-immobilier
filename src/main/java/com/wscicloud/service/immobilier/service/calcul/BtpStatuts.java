@@ -5,16 +5,12 @@ import java.util.Set;
 /** Statuts metier du module BTP. */
 public final class BtpStatuts {
 
-    public static final String DEVIS_BROUILLON = "BROUILLON";
-    public static final String DEVIS_VALIDE = "VALIDE";
-    public static final String DEVIS_ACCEPTE = "ACCEPTE";
-    public static final String DEVIS_EN_COURS = "EN_COURS";
+    public static final String DEVIS_BROUILLON = "STATUT_PROJET_DEVIS_BROUILLON";
+    public static final String DEVIS_ACCEPTE = "STATUT_PROJET_DEVIS_ACCEPTE";
+    public static final String DEVIS_FACTURE = "STATUT_PROJET_DEVIS_FACTURE";
 
-    /** Devis pris en compte dans le budget du projet. */
-    public static final Set<String> DEVIS_BUDGET = Set.of(DEVIS_VALIDE, DEVIS_ACCEPTE, DEVIS_EN_COURS);
-
-    public static final Set<String> DEVIS_AUTORISES =
-            Set.of(DEVIS_BROUILLON, DEVIS_VALIDE, DEVIS_ACCEPTE, DEVIS_EN_COURS, "TERMINE", "REFUSE", "ANNULE");
+    /** Devis pris en compte dans le budget du projet (valeurs du referentiel STATUT_PROJET_DEVIS). */
+    public static final Set<String> DEVIS_BUDGET = Set.of(DEVIS_ACCEPTE, DEVIS_FACTURE);
 
     public static final String SITUATION_BROUILLON = "BROUILLON";
     public static final String SITUATION_VALIDEE = "VALIDEE";

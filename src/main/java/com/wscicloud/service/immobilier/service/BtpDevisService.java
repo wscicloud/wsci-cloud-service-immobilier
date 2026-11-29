@@ -19,8 +19,6 @@ public interface BtpDevisService {
 
     void supprimer(Long devisId);
 
-    BtpDevisDto changerStatut(Long devisId, String statut);
-
     BtpDevisDto ajouterLigne(Long devisId, BtpLigneDevisDto ligne);
 
     BtpDevisDto modifierLigne(Long devisId, Long ligneId, BtpLigneDevisDto ligne);

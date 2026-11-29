@@ -30,7 +30,7 @@ public final class BtpDevisCalculator {
     public static BigDecimal budget(Collection<BtpDevis> devis) {
         BigDecimal total = BigDecimal.ZERO;
         for (BtpDevis d : devis) {
-            if (BtpStatuts.DEVIS_BUDGET.contains(d.getStatut())) {
+            if (BtpStatuts.DEVIS_BUDGET.contains(String.valueOf(d.getStatutValeur()))) {
                 total = total.add(nz(d.getMontantHt()));
             }
         }

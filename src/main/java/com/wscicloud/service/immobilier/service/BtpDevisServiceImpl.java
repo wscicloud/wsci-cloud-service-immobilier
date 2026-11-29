@@ -18,7 +18,6 @@ import com.wscicloud.service.immobilier.domain.repository.BtpDevisRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpLigneDevisRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpProjetRepository;
 import com.wscicloud.service.immobilier.service.calcul.BtpDevisCalculator;
-import com.wscicloud.service.immobilier.service.calcul.BtpStatuts;
 
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
@@ -67,9 +66,6 @@ public class BtpDevisServiceImpl implements BtpDevisService {
         if (devis.getDateDevis() == null) {
             devis.setDateDevis(LocalDate.now());
         }
-        if (devis.getStatut() == null) {
-            devis.setStatut(BtpStatuts.DEVIS_BROUILLON);
-        }
         if (devis.getTauxTva() == null) {
             devis.setTauxTva(BigDecimal.ZERO);
         }
@@ -113,16 +109,6 @@ public class BtpDevisServiceImpl implements BtpDevisService {
         BtpDevis devis = trouverDevis(devisId);
         ligneRepository.deleteByDevisId(devisId);
         devisRepository.delete(devis);
-    }
-
-    @Override
-    public BtpDevisDto changerStatut(Long devisId, String statut) {
-        if (statut == null || !BtpStatuts.DEVIS_AUTORISES.contains(statut)) {
-            throw new IllegalArgumentException("Statut de devis invalide : " + statut);
-        }
-        BtpDevis devis = trouverDevis(devisId);
-        devis.setStatut(statut);
-        return versDtoComplet(devisRepository.save(devis));
     }
 
     @Override

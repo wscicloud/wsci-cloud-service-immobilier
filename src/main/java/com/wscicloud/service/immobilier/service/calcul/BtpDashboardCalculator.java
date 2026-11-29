@@ -35,7 +35,7 @@ public final class BtpDashboardCalculator {
             Collection<BtpSituationTravaux> situations,
             Collection<BtpSituationLigne> lignesSituations) {
         Set<Long> devisBudget = devis.stream()
-                .filter(d -> BtpStatuts.DEVIS_BUDGET.contains(d.getStatut()))
+                .filter(d -> BtpStatuts.DEVIS_BUDGET.contains(String.valueOf(d.getStatutValeur())))
                 .map(BtpDevis::getId)
                 .collect(Collectors.toSet());
         Set<Long> situationsExecutees = situations.stream()

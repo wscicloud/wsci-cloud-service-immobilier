@@ -24,7 +24,7 @@ class BtpDashboardCalculatorTest {
     private static BtpDevis devis(long id, String statut, String ht) {
         BtpDevis d = new BtpDevis();
         d.setId(id);
-        d.setStatut(statut);
+        d.setStatutValeur(statut);
         d.setMontantHt(new BigDecimal(ht));
         return d;
     }
@@ -75,7 +75,8 @@ class BtpDashboardCalculatorTest {
     @DisplayName(
             "Given deux lots, un devis brouillon et une situation soumise When avancement par lot Then seuls devis valides et situations VALIDEE/FACTUREE comptent")
     void avancementParLotAvecFiltresDeStatuts() {
-        List<BtpDevis> devis = List.of(devis(1, "VALIDE", "0"), devis(2, "BROUILLON", "0"));
+        List<BtpDevis> devis =
+                List.of(devis(1, "STATUT_PROJET_DEVIS_ACCEPTE", "0"), devis(2, "STATUT_PROJET_DEVIS_BROUILLON", "0"));
         List<BtpLigneDevis> lignes = List.of(
                 ligneDevis(10, 1, 1L, "1000.00"),
                 ligneDevis(11, 1, 2L, "500.00"),
@@ -109,7 +110,7 @@ class BtpDashboardCalculatorTest {
     @Test
     @DisplayName("Given un lot execute sans devis valide When avancement par lot Then taux 0 sans division par zero")
     void avancementLotSansDevis() {
-        List<BtpDevis> devis = List.of(devis(2, "BROUILLON", "0"));
+        List<BtpDevis> devis = List.of(devis(2, "STATUT_PROJET_DEVIS_BROUILLON", "0"));
         List<BtpLigneDevis> lignes = List.of(ligneDevis(12, 2, 3L, "700.00"));
         List<BtpSituationTravaux> situations = List.of(situation(100, "VALIDEE", "0"));
 
@@ -134,7 +135,9 @@ class BtpDashboardCalculatorTest {
             "Given devis, situations et factures When reste a facturer Then devis valides, max cumule valide, factures non annulees et restes bornes a 0")
     void resteAFacturer() {
         List<BtpDevis> devis = List.of(
-                devis(1, "VALIDE", "10000.00"), devis(2, "EN_COURS", "5000.00"), devis(3, "BROUILLON", "99999.00"));
+                devis(1, "STATUT_PROJET_DEVIS_ACCEPTE", "10000.00"),
+                devis(2, "STATUT_PROJET_DEVIS_FACTURE", "5000.00"),
+                devis(3, "STATUT_PROJET_DEVIS_BROUILLON", "99999.00"));
         List<BtpSituationTravaux> situations = List.of(
                 situation(1, "VALIDEE", "3000.00"),
                 situation(2, "FACTUREE", "6000.00"),

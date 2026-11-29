@@ -211,7 +211,7 @@ public class BtpSituationServiceImpl implements BtpSituationService {
                 situationRepository.findByProjetIdOrderByDateSituationAscIdAsc(situation.getProjetId());
         BigDecimal cumulAutres = BtpSituationCalculator.cumulAutresSituations(situation, situationsProjet);
         BigDecimal budget = BtpDevisCalculator.budget(
-                devisRepository.findByProjetIdAndStatutIn(situation.getProjetId(), BtpStatuts.DEVIS_BUDGET));
+                devisRepository.findByProjetIdAndStatutValeurIn(situation.getProjetId(), BtpStatuts.DEVIS_BUDGET));
         BtpSituationCalculator.Totaux totaux = BtpSituationCalculator.totaux(
                 lignes.stream().map(BtpSituationLigne::getMontantPeriodeHt).toList(), cumulAutres, budget);
         situation.setMontantPeriodeHt(totaux.montantPeriodeHt());

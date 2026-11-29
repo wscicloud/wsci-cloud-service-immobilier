@@ -13,7 +13,7 @@ public interface BtpDevisRepository extends JpaRepository<BtpDevis, Long> {
 
     List<BtpDevis> findByProjetIdOrderByDateDevisDescIdDesc(Long projetId);
 
-    List<BtpDevis> findByProjetIdAndStatutIn(Long projetId, Collection<String> statuts);
+    List<BtpDevis> findByProjetIdAndStatutValeurIn(Long projetId, Collection<String> statutValeurs);
 
     boolean existsByNumeroDevis(String numeroDevis);
 }

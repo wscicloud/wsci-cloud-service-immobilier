@@ -38,12 +38,8 @@ public class BtpDevisDto implements Serializable {
 
     private BigDecimal montantTtc;
 
-    private String statut;
-
     private Long statutId;
-
     private String statutValeur;
-
     private String statutLibelle;
 
     private String notes;

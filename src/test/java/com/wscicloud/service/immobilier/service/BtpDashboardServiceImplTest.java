@@ -82,7 +82,7 @@ class BtpDashboardServiceImplTest {
         BtpDevis devis = new BtpDevis();
         devis.setId(100L);
         devis.setProjetId(projet);
-        devis.setStatut("VALIDE");
+        devis.setStatutValeur("STATUT_PROJET_DEVIS_ACCEPTE");
         devis.setMontantHt(new BigDecimal("1000.00"));
         BtpLigneDevis ld = new BtpLigneDevis();
         ld.setId(10L);

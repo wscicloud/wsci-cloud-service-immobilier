@@ -55,11 +55,6 @@ public class BtpDevisController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping(value = "/{id}/statut/{statut}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<BtpDevisDto> changerStatut(@PathVariable Long id, @PathVariable String statut) {
-        return ResponseEntity.ok(devisService.changerStatut(id, statut));
-    }
-
     @PostMapping(
             value = "/{devisId}/lignes",
             consumes = MediaType.APPLICATION_JSON_VALUE,
