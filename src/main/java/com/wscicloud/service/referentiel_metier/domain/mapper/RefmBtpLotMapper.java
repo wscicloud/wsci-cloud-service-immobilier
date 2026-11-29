@@ -1,11 +1,11 @@
-package com.wscicloud.service.immobilier.domain.mapper;
+package com.wscicloud.service.referentiel_metier.domain.mapper;
 
 import java.util.List;
 
 import org.mapstruct.Mapper;
 
-import com.wscicloud.service.immobilier.domain.dto.RefmBtpLotDto;
-import com.wscicloud.service.immobilier.domain.entities.RefmBtpLot;
+import com.wscicloud.service.referentiel_metier.domain.dto.RefmBtpLotDto;
+import com.wscicloud.service.referentiel_metier.domain.entities.RefmBtpLot;
 
 @Mapper(componentModel = "spring")
 public interface RefmBtpLotMapper {

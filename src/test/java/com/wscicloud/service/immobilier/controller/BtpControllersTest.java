@@ -22,12 +22,12 @@ import com.wscicloud.service.immobilier.domain.dto.BtpFactureDto;
 import com.wscicloud.service.immobilier.domain.dto.BtpLigneDevisDto;
 import com.wscicloud.service.immobilier.domain.dto.BtpPaiementDto;
 import com.wscicloud.service.immobilier.domain.dto.BtpProjetDto;
-import com.wscicloud.service.immobilier.domain.dto.RefmBtpLotDto;
 import com.wscicloud.service.immobilier.service.BtpDashboardService;
 import com.wscicloud.service.immobilier.service.BtpDevisService;
 import com.wscicloud.service.immobilier.service.BtpFactureService;
 import com.wscicloud.service.immobilier.service.BtpProjetService;
 import com.wscicloud.service.immobilier.service.BtpReferentielService;
+import com.wscicloud.service.referentiel_metier.domain.dto.RefmBtpLotDto;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;

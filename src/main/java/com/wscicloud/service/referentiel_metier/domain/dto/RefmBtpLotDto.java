@@ -1,4 +1,4 @@
-package com.wscicloud.service.immobilier.domain.dto;
+package com.wscicloud.service.referentiel_metier.domain.dto;
 
 import java.io.Serializable;
 
@@ -13,17 +13,15 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(of = {"id"})
-public class RefmBtpSousTacheDto implements Serializable {
+public class RefmBtpLotDto implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private Long id;
 
-    private Long tacheId;
-
     private String code;
 
     private String libelle;
 
-    private String uniteDefaut;
+    private String description;
 }

@@ -1,4 +1,4 @@
-package com.wscicloud.service.immobilier.domain.dto;
+package com.wscicloud.service.referentiel_metier.domain.dto;
 
 import java.io.Serializable;
 

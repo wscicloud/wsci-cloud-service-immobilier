@@ -18,7 +18,6 @@ import com.wscicloud.service.immobilier.domain.entities.BtpLigneDevis;
 import com.wscicloud.service.immobilier.domain.entities.BtpPaiement;
 import com.wscicloud.service.immobilier.domain.entities.BtpSituationLigne;
 import com.wscicloud.service.immobilier.domain.entities.BtpSituationTravaux;
-import com.wscicloud.service.immobilier.domain.entities.RefmBtpLot;
 import com.wscicloud.service.immobilier.domain.repository.BtpDevisRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpFactureRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpLigneDevisRepository;
@@ -26,7 +25,8 @@ import com.wscicloud.service.immobilier.domain.repository.BtpPaiementRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpProjetRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpSituationLigneRepository;
 import com.wscicloud.service.immobilier.domain.repository.BtpSituationTravauxRepository;
-import com.wscicloud.service.immobilier.domain.repository.RefmBtpLotRepository;
+import com.wscicloud.service.referentiel_metier.domain.entities.RefmBtpLot;
+import com.wscicloud.service.referentiel_metier.domain.repository.RefmBtpLotRepository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

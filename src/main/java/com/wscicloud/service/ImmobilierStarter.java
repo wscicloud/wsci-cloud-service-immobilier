@@ -7,8 +7,16 @@ import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServic
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 @SpringBootApplication(exclude = {UserDetailsServiceAutoConfiguration.class})
-@EnableJpaRepositories(basePackages = "com.wscicloud.service.immobilier.domain.repository")
-@EntityScan(basePackages = "com.wscicloud.service.immobilier.domain.entities")
+@EnableJpaRepositories(
+        basePackages = {
+            "com.wscicloud.service.immobilier.domain.repository",
+            "com.wscicloud.service.referentiel_metier.domain.repository"
+        })
+@EntityScan(
+        basePackages = {
+            "com.wscicloud.service.immobilier.domain.entities",
+            "com.wscicloud.service.referentiel_metier.domain.entities"
+        })
 public class ImmobilierStarter {
 
     public static void main(String[] args) {

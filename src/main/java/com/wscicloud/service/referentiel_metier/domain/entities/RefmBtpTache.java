@@ -1,4 +1,4 @@
-package com.wscicloud.service.immobilier.domain.entities;
+package com.wscicloud.service.referentiel_metier.domain.entities;
 
 import java.io.Serializable;
 
