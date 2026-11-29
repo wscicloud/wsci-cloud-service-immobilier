@@ -52,6 +52,15 @@ public class BtpDevis implements Serializable {
     @Column(name = "statut", nullable = false)
     private String statut;
 
+    @Column(name = "statut_id")
+    private Long statutId;
+
+    @Column(name = "statut_valeur")
+    private String statutValeur;
+
+    @Column(name = "statut_libelle")
+    private String statutLibelle;
+
     @Column(name = "notes")
     private String notes;
 

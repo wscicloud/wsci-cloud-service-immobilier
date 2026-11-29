@@ -25,3 +25,9 @@ alter table immobilier.btp_projet add column societe_general_id bigint;
 ---changeset syao:2026-11-25_04 context:10.00 labels:projet-client
 alter table immobilier.btp_projet drop column devise;
 alter table immobilier.btp_projet drop column statut;
+
+--changeset syao:2026-11-29_00 context:v10.00 labels:create-devis
+alter table immobilier.btp_devis add column statut_id bigint;
+alter table immobilier.btp_devis add column statut_valeur varchar(100);
+alter table immobilier.btp_devis add column statut_libelle varchar(100);
+

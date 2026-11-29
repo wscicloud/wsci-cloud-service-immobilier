@@ -40,6 +40,12 @@ public class BtpDevisDto implements Serializable {
 
     private String statut;
 
+    private Long statutId;
+
+    private String statutValeur;
+
+    private String statutLibelle;
+
     private String notes;
 
     private OffsetDateTime creeLe;

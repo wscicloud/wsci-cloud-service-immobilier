@@ -101,6 +101,9 @@ public class BtpDevisServiceImpl implements BtpDevisService {
         if (dto.getTauxTva() != null) {
             existant.setTauxTva(dto.getTauxTva());
         }
+        existant.setStatutId(dto.getStatutId());
+        existant.setStatutValeur(dto.getStatutValeur());
+        existant.setStatutLibelle(dto.getStatutLibelle());
         existant.setNotes(dto.getNotes());
         return recalculer(existant);
     }
