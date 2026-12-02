@@ -36,9 +36,6 @@ public class BtpProjet implements Serializable {
     @Column(name = "societe_general_id", nullable = false)
     private Long societeGeneralId;
 
-    @Column(name = "code_projet", nullable = false)
-    private String codeProjet;
-
     @Column(name = "nom_projet", nullable = false)
     private String nomProjet;
 

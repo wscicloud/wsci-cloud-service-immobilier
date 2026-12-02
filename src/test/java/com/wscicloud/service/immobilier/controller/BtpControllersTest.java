@@ -93,12 +93,11 @@ class BtpControllersTest {
     void creerProjet() throws Exception {
         BtpProjetDto cree = new BtpProjetDto();
         cree.setId(5L);
-        cree.setCodeProjet("P1");
         when(projetService.creer(any(BtpProjetDto.class))).thenReturn(cree);
 
         mvc.perform(post("/btp/projet")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"codeProjet\":\"P1\",\"nomProjet\":\"Villa\",\"clientNom\":\"Client\"}"))
+                        .content("{\"nomProjet\":\"Villa\",\"clientNom\":\"Client\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(5));
 

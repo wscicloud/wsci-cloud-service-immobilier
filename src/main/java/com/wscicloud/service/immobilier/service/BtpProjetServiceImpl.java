@@ -21,9 +21,6 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class BtpProjetServiceImpl implements BtpProjetService {
 
-    static final String STATUT_DEFAUT = "EN_COURS";
-    static final String DEVISE_DEFAUT = "FCFA";
-
     @Autowired
     private SysPersonneService personneService;
 
@@ -35,9 +32,6 @@ public class BtpProjetServiceImpl implements BtpProjetService {
 
     @Override
     public BtpProjetDto creer(BtpProjetDto dto) {
-        if (projetRepository.existsByCodeProjet(dto.getCodeProjet())) {
-            throw new IllegalArgumentException("Le code projet existe deja : " + dto.getCodeProjet());
-        }
         BtpProjet projet = projetMapper.dtoToModele(dto);
         this.enregistrerClient(projet);
         projet.setId(null);

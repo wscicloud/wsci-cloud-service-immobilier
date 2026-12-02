@@ -34,4 +34,7 @@ alter table immobilier.btp_devis add column statut_libelle varchar(100);
 --changeset syao:2026-11-29_01 context:v10.00 labels:create-devis
 alter table immobilier.btp_devis drop column statut;
 
+--changeset syao:2026-12-02_00 context:v10.00 labels:create-devis
+alter table immobilier.btp_projet drop column code_projet;
+
 

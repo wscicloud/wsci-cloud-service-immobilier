@@ -45,7 +45,6 @@ class BtpProjetServiceImplTest {
 
     private static BtpProjetDto dto(String code) {
         BtpProjetDto dto = new BtpProjetDto();
-        dto.setCodeProjet(code);
         dto.setNomProjet("Residence");
         dto.setClientNom("Client");
         return dto;
@@ -55,7 +54,6 @@ class BtpProjetServiceImplTest {
     @DisplayName(
             "Given un projet sans statut ni devise ni budgets When je le cree Then EN_COURS, FCFA, budgets a 0 et date de creation renseignee")
     void creerAppliqueLesDefauts() {
-        when(projetRepository.existsByCodeProjet("P1")).thenReturn(false);
         when(projetRepository.save(any(BtpProjet.class))).thenAnswer(i -> i.getArgument(0));
         when(personneService.creer(any())).thenReturn(new PersonneDto());
 
@@ -67,18 +65,6 @@ class BtpProjetServiceImplTest {
         assertThat(captor.getValue().getCreeLe()).isNotNull();
         assertThat(resultat.getBudgetPrevuHt()).isEqualByComparingTo("0");
         assertThat(resultat.getMargeReelTtc()).isEqualByComparingTo("0");
-    }
-
-    @Test
-    @DisplayName(
-            "Given un code projet deja utilise When je cree Then IllegalArgumentException et rien n'est sauvegarde")
-    void creerCodeEnDoublon() {
-        when(projetRepository.existsByCodeProjet("P1")).thenReturn(true);
-
-        assertThatThrownBy(() -> service.creer(dto("P1")))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("code projet");
-        verify(projetRepository, never()).save(any(BtpProjet.class));
     }
 
     @Test
@@ -126,12 +112,12 @@ class BtpProjetServiceImplTest {
     void rechercher() {
         BtpProjet p = new BtpProjet();
         p.setId(1L);
-        p.setCodeProjet("P1");
+        p.setNomProjet("P1");
         when(projetRepository.findAllBySocieteIdOrderByCreeLeDesc(7L)).thenReturn(List.of(p));
         when(projetRepository.rechercher(7L, "villa")).thenReturn(List.of(p));
 
         assertThat(service.rechercher(7L, "  "))
-                .extracting(BtpProjetDto::getCodeProjet)
+                .extracting(BtpProjetDto::getNomProjet)
                 .containsExactly("P1");
         assertThat(service.rechercher(7L, " villa "))
                 .extracting(BtpProjetDto::getId)

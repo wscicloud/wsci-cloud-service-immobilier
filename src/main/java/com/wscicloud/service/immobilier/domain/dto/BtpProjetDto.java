@@ -22,8 +22,6 @@ public class BtpProjetDto implements Serializable {
     private Long societeId;
     private Long societeGeneralId;
 
-    @NotBlank private String codeProjet;
-
     @NotBlank private String nomProjet;
 
     private Long clientId;
