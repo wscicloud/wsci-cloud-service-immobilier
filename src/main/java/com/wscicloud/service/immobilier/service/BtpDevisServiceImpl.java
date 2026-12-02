@@ -2,8 +2,12 @@ package com.wscicloud.service.immobilier.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,6 +16,7 @@ import com.wscicloud.service.immobilier.domain.dto.BtpDevisDto;
 import com.wscicloud.service.immobilier.domain.dto.BtpLigneDevisDto;
 import com.wscicloud.service.immobilier.domain.entities.BtpDevis;
 import com.wscicloud.service.immobilier.domain.entities.BtpLigneDevis;
+import com.wscicloud.service.immobilier.domain.entities.BtpProjet;
 import com.wscicloud.service.immobilier.domain.mapper.BtpDevisMapper;
 import com.wscicloud.service.immobilier.domain.mapper.BtpLigneDevisMapper;
 import com.wscicloud.service.immobilier.domain.repository.BtpDevisRepository;
@@ -54,15 +59,18 @@ public class BtpDevisServiceImpl implements BtpDevisService {
 
     @Override
     public BtpDevisDto creer(BtpDevisDto dto) {
-        if (dto.getProjetId() == null || !projetRepository.existsById(dto.getProjetId())) {
+        Optional<BtpProjet> projetOptional = projetRepository.findById(dto.getProjetId());
+        if (projetOptional.isEmpty()) {
             throw new IllegalArgumentException("Projet introuvable : " + dto.getProjetId());
-        }
-        if (devisRepository.existsByNumeroDevis(dto.getNumeroDevis())) {
-            throw new IllegalArgumentException("Le numero de devis existe deja : " + dto.getNumeroDevis());
         }
         BtpDevis devis = devisMapper.dtoToModele(dto);
         devis.setId(null);
         devis.setCreeLe(OffsetDateTime.now());
+        devis.setNumeroDevis(
+                dto.getNumeroDevis() != null && !dto.getNumeroDevis().isBlank()
+                        ? dto.getNumeroDevis()
+                        : "DEVIS-" + projetOptional.get().getSocieteId() + "-"
+                                + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyMMdd-HHmmss")));
         if (devis.getDateDevis() == null) {
             devis.setDateDevis(LocalDate.now());
         }
@@ -86,11 +94,13 @@ public class BtpDevisServiceImpl implements BtpDevisService {
             throw new IllegalArgumentException("L'identifiant du devis est obligatoire");
         }
         BtpDevis existant = trouverDevis(dto.getId());
-        if (!existant.getNumeroDevis().equals(dto.getNumeroDevis())
-                && devisRepository.existsByNumeroDevis(dto.getNumeroDevis())) {
-            throw new IllegalArgumentException("Le numero de devis existe deja : " + dto.getNumeroDevis());
+        if (dto.getNumeroDevis() != null && !dto.getNumeroDevis().isBlank()) {
+            if (!existant.getNumeroDevis().equals(dto.getNumeroDevis())
+                    && devisRepository.existsByNumeroDevis(dto.getNumeroDevis())) {
+                throw new IllegalArgumentException("Le numero de devis existe deja : " + dto.getNumeroDevis());
+            }
+            existant.setNumeroDevis(dto.getNumeroDevis());
         }
-        existant.setNumeroDevis(dto.getNumeroDevis());
         if (dto.getDateDevis() != null) {
             existant.setDateDevis(dto.getDateDevis());
         }

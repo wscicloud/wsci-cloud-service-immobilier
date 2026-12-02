@@ -7,7 +7,6 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -27,7 +26,8 @@ public class BtpDevisDto implements Serializable {
 
     @NotNull private Long projetId;
 
-    @NotBlank private String numeroDevis;
+    /** Genere automatiquement a la creation si absent. */
+    private String numeroDevis;
 
     private LocalDate dateDevis;
 
