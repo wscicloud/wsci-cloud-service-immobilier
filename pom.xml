@@ -283,6 +283,28 @@
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>install</phase>
+                        <configuration>
+                            <target>
+                                <copy file="target/wsci-cloud-service-immobilier.jar"
+                                      tofile="../wsci-cloud-deploy/biana-pro/2027/executables/wsci-cloud-service-immobilier.jar"/>
+                                <copy todir="../wsci-cloud-deploy/biana-pro/2027/dockerfiles">
+                                    <fileset dir="." includes="Dockerfile-*,wsci-cloud-*.yml"/>
+                                </copy>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <annotationProcessorPaths>
