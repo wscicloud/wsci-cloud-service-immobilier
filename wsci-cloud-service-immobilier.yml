@@ -1,0 +1,60 @@
+services:
+
+  wsci-cloud-service-immobilier:
+    container_name: wsci-cloud-service-immobilier
+    hostname: wsci-cloud-service-immobilier
+    image: wsci-cloud-service-immobilier
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - /var/log/biana:/log
+      - /data/biana/workspaces/wsci-cloud-service-immobilier:/workspace
+      - /data/biana/logo:/logo
+      - /data/biana/rapports:/report_modele
+    ports:
+      - '9005:8080'
+    networks:
+      - service_network
+      - dockerfiles_server_network
+    environment:
+      - SERVICE_NAME=wsci-cloud-service-immobilier
+      - SAAS_NAME=biana.pro
+      - LOG_PATH=/log
+      - SERVICE_PORT=9005
+      - SOCIETE_NAME=biana
+      - WORKSPACE=/workspace
+      - PATH_IMAGE=/logo
+      - REPORT_MODEL=/report_modele
+      - APPLICATION_INFRA_CODE=saas
+      - APPLICATION_CLIENT_CODE=biana
+      - APPLICATION_CLIENT_URL=https://biana.pro
+      # serveur discovery
+      - SERVER_DISCOVERY_HOST=biana-service-discovery
+      - SERVER_DISCOVERY_PORT=9000
+      # serveur gateway
+      - SERVER_GATEWAY_HOST=biana-service-gateway
+      - SERVER_GATEWAY_PORT=9001
+      # Service Infrastructure
+      - SERVICE_INFRASTRUCTURE=biana-service-infrastructure
+      - SERVICE_INFRASTRUCTURE_ENABLE=true
+      # Service Planificateur (Rdv et RH)
+      - SERVICE_TEAMS=biana-service-planificateur
+      - SERVICE_TEAMS_ENABLE=true
+      # Base de donnee
+      - DATABASE_DRIVER=org.postgresql.Driver
+      - DATABASE_PLATEFORME=org.hibernate.dialect.PostgreSQLDialect
+      - DATABASE_SCRIPT=db/changelog/postgresql/saas
+      - DATABASE_URL=jdbc:postgresql://biana-server-postgresql:5432/bdd_biana_service
+      - DATABASE_USERNAME=postgres
+      - DATABASE_USERPWD=bianaProBdd2025!!
+    mem_limit: 4g
+    mem_reservation: 1g
+
+# Prerequis : gateway + infrastructure + planificateur.
+networks:
+  service_network:
+    external: true
+  dockerfiles_server_network:
+    external: true
