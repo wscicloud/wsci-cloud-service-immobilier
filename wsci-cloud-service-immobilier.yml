@@ -1,4 +1,4 @@
-services:
+﻿services:
 
   wsci-cloud-service-immobilier:
     container_name: wsci-cloud-service-immobilier
@@ -7,7 +7,7 @@ services:
     restart: always
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile-wsci-cloud-service-immobilier
     volumes:
       - /var/log/biana:/log
       - /data/biana/workspaces/wsci-cloud-service-immobilier:/workspace
