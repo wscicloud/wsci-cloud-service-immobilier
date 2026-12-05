@@ -1,16 +1,16 @@
 ﻿services:
 
-  wsci-cloud-service-immobilier:
-    container_name: wsci-cloud-service-immobilier
-    hostname: wsci-cloud-service-immobilier
-    image: wsci-cloud-service-immobilier
+  biana-service-immobilier:
+    container_name: biana-service-immobilier
+    hostname: biana-service-immobilier
+    image: biana-service-immobilier
     restart: always
     build:
-      context: .
-      dockerfile: Dockerfile-wsci-cloud-service-immobilier
+      context: ./../
+      dockerfile: dockerfiles/Dockerfile-wsci-cloud-service-immobilier
     volumes:
       - /var/log/biana:/log
-      - /data/biana/workspaces/wsci-cloud-service-immobilier:/workspace
+      - /data/biana/workspaces/biana-service-immobilier:/workspace
       - /data/biana/logo:/logo
       - /data/biana/rapports:/report_modele
     ports:
@@ -19,7 +19,7 @@
       - service_network
       - dockerfiles_server_network
     environment:
-      - SERVICE_NAME=wsci-cloud-service-immobilier
+      - SERVICE_NAME=biana-service-immobilier
       - SAAS_NAME=biana.pro
       - LOG_PATH=/log
       - SERVICE_PORT=9005

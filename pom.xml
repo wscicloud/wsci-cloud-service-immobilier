@@ -18,7 +18,7 @@
 
  	<groupId>com.wscicloud.service</groupId>
 	<artifactId>wsci-cloud-service-immobilier</artifactId>
-	<version>09.03.20</version>
+	<version>10.0.11</version>
     <name>wsci-cloud-service-immobilier</name>
 	<description>Module immobilier (BTP)</description>
 
@@ -48,7 +48,7 @@
 		<dependency>
 			<groupId>com.wscicloud.common</groupId>
 			<artifactId>wsci-cloud-common</artifactId>
-			<version>09.03.20</version>
+			<version>10.0.11</version>
         </dependency>
 
         <!-- SPRING -->
@@ -290,7 +290,7 @@
                         <configuration>
                             <target>
                                 <copy file="target/wsci-cloud-service-immobilier.jar"
-                                      tofile="../wsci-cloud-deploy/biana-pro/2027/executables/wsci-cloud-service-immobilier.jar"/>
+                                      tofile="../wsci-cloud-deploy/biana-pro/2027/executables/biana-service-immobilier.jar"/>
                                 <copy todir="../wsci-cloud-deploy/biana-pro/2027/dockerfiles">
                                     <fileset dir="." includes="Dockerfile-*,wsci-cloud-*.yml"/>
                                 </copy>

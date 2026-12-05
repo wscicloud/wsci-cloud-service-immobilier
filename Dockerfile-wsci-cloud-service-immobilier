@@ -7,8 +7,8 @@ RUN mkdir -p /workspace
 
 EXPOSE 8080
 
-ARG JAR_FILE=executables/wsci-cloud-service-immobilier.jar
+ARG JAR_FILE=executables/biana-service-immobilier.jar
 
-ADD ${JAR_FILE} /applis/wsci-cloud-service-immobilier.jar
+ADD ${JAR_FILE} /applis/biana-service-immobilier.jar
 
-ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/applis/wsci-cloud-service-immobilier.jar"]
+ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/applis/biana-service-immobilier.jar"]

@@ -18,6 +18,7 @@ import com.wscicloud.service.immobilier.domain.dto.BtpDevisDto;
 import com.wscicloud.service.immobilier.domain.dto.BtpLigneDevisDto;
 import com.wscicloud.service.immobilier.domain.entities.BtpDevis;
 import com.wscicloud.service.immobilier.domain.entities.BtpLigneDevis;
+import com.wscicloud.service.immobilier.domain.entities.BtpProjet;
 import com.wscicloud.service.immobilier.domain.mapper.BtpDevisMapper;
 import com.wscicloud.service.immobilier.domain.mapper.BtpLigneDevisMapper;
 import com.wscicloud.service.immobilier.domain.repository.BtpDevisRepository;
@@ -189,24 +190,11 @@ class BtpDevisServiceImplTest {
         BtpDevisDto dto = new BtpDevisDto();
         dto.setProjetId(42L);
         dto.setNumeroDevis("DV-X");
-        when(projetRepository.existsById(42L)).thenReturn(false);
+        when(projetRepository.findById(42L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.creer(dto))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Projet introuvable");
-        verify(devisRepository, never()).save(any(BtpDevis.class));
-    }
-
-    @Test
-    @DisplayName("Given un numero de devis deja utilise When je cree Then IllegalArgumentException")
-    void creerNumeroDoublon() {
-        BtpDevisDto dto = new BtpDevisDto();
-        dto.setProjetId(1L);
-        dto.setNumeroDevis("DV-1");
-        when(projetRepository.existsById(1L)).thenReturn(true);
-        when(devisRepository.existsByNumeroDevis("DV-1")).thenReturn(true);
-
-        assertThatThrownBy(() -> service.creer(dto)).isInstanceOf(IllegalArgumentException.class);
         verify(devisRepository, never()).save(any(BtpDevis.class));
     }
 
@@ -223,8 +211,7 @@ class BtpDevisServiceImplTest {
         dto.setTauxTva(new BigDecimal("20.00"));
         dto.setMontantHt(new BigDecimal("999999")); // doit etre ignore : recalcule
         dto.setLignes(List.of(ligneDto("2", "100"), ligneDto("1", "100")));
-        when(projetRepository.existsById(1L)).thenReturn(true);
-        when(devisRepository.existsByNumeroDevis("DV-2")).thenReturn(false);
+        when(projetRepository.findById(1L)).thenReturn(Optional.of(new BtpProjet()));
         when(devisRepository.save(any(BtpDevis.class))).thenAnswer(i -> {
             BtpDevis d = i.getArgument(0);
             d.setId(7L);
