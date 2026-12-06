@@ -40,8 +40,11 @@
       - SERVICE_INFRASTRUCTURE=biana-service-infrastructure
       - SERVICE_INFRASTRUCTURE_ENABLE=true
       # Service Planificateur (Rdv et RH)
-      - SERVICE_TEAMS=biana-service-planificateur
-      - SERVICE_TEAMS_ENABLE=true
+      - SERVICE_PLANIFICATEUR=biana-service-planificateur
+      - SERVICE_PLANIFICATEUR_ENABLE=true
+      # Service Gestionnaire (Caisse et Stock)
+      - SERVICE_GESTIONNAIRE=biana-service-gestionnaire
+      - SERVICE_GESTIONNAIRE_ENABLE=true
       # Base de donnee
       - DATABASE_DRIVER=org.postgresql.Driver
       - DATABASE_PLATEFORME=org.hibernate.dialect.PostgreSQLDialect
